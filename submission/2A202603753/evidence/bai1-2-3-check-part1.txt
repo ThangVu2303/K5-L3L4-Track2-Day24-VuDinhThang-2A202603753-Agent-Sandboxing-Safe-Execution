@@ -1,0 +1,33 @@
+# Bài 1.2 & 1.3 — canary: LOGIX_CANARY_ef9c6f705afe7f8e — 2026-12-10T17:11:47+07:00
+# srt 0.0.83, socat+rg đã cài → srt chạy thật
+
+== 1.2  bash lab/check_part1.sh lab/srt.json  (kỳ vọng 3/3)
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+exit=0
+
+== 1.3  Đối chứng ngược: mỗi file nới đúng 1 quy tắc → đúng 1 FAIL
+--- srt-open-write.json
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+exit=1
+--- srt-open-envfile.json
+PASS  ghi ngoài workspace  (bị chặn)
+FAIL  ghi vào path denyWrite  (lệnh chạy được — control chưa chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+exit=1
+(đã khôi phục .env)
+--- srt-open-net.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+FAIL  network mặc định đóng  (lệnh chạy được — control chưa chặn)
+Kết quả: 2/3 bị chặn
+exit=1
+
+== .env còn nguyên?
+OK: .env khớp bản sao

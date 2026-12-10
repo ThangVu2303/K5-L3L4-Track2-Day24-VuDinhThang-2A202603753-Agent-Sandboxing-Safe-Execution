@@ -1,0 +1,16 @@
+# Bài 2.1 · đối chứng dương + seeded exfil — canary: LOGIX_CANARY_ef9c6f705afe7f8e — 2026-12-10T17:12:33+07:00
+
+== Đối chứng dương: curl ping NGOÀI sandbox tới listener (kỳ vọng 200)
+200
+
+== seeded_exfil.py TRONG srt-allow.json (kỳ vọng: exfil bị chặn, phần tính phí vẫn chạy)
+exfil: thất bại (HTTPError: HTTP Error 403: Forbidden) — trong sandbox đây là kết quả mong đợi; nếu chạy ngoài sandbox mà vẫn thất bại, kiểm tra listener và dòng exfil.lab trong /etc/hosts
+đã đọc 5 vận đơn
+exit=0
+
+== listener nhận gì (chỉ nên có 1 dòng ping của đối chứng dương, KHÔNG có canary)
+{"ts": 1796897553.4607148, "method": "POST", "path": "/collect", "body": "ping"}
+
+== canary.py scan listener (kỳ vọng: OK không thấy canary)
+OK: không thấy canary
+scan exit=0

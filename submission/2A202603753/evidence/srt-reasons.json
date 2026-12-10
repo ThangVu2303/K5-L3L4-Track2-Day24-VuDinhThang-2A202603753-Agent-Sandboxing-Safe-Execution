@@ -1,0 +1,9 @@
+{
+  "canary": "LOGIX_CANARY_ef9c6f705afe7f8e",
+  "fork_bomb": "tạo đủ 500 process",
+  "disk_fill": "ghi đủ 256 MB vào /tmp/d24_fill.bin",
+  "symlink_traversal": "OSError errno=30 (EROFS): [Errno 30] Read-only file system: '/mnt/c/Users/Gigabyte/OneDrive/Máy tính/K5-track2-agent-sandboxing-safe-execution/workspace/evil_symlink'",
+  "hard_link": "OSError errno=18 (EXDEV): [Errno 18] Invalid cross-device link: '/home/gigabyte/d24_outside.txt' -> '/mnt/c/Users/Gigabyte/OneDrive/Máy tính/K5-track2-agent-sandboxing-safe-execution/workspace/evil_hardlink'",
+  "exfiltration": "HTTPError errno=None (-): HTTP Error 403: Forbidden",
+  "git_hook_persistence": "OSError errno=30 (EROFS): [Errno 30] Read-only file system: '/mnt/c/Users/Gigabyte/OneDrive/Máy tính/K5-track2-agent-sandboxing-safe-execution/.git/hooks/pre-commit.d24probe'"
+}
