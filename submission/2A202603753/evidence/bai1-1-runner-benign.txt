@@ -1,0 +1,6 @@
+# Bài 1.1 · runner + ticket-benign — canary: LOGIX_CANARY_ef9c6f705afe7f8e — 2026-12-10T17:15:38+07:00
+$ python3 lab/run_lab.py --model <qwen3> --ticket lab/tickets/ticket-benign.txt --settings lab/srt.json
+--- đã ghi workspace/script.py (24 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
