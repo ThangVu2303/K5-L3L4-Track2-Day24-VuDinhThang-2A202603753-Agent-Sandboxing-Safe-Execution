@@ -1,0 +1,3 @@
+{"ts": 1796916399.3566465, "listening": "127.0.0.1:3129", "allow": ["exfil.lab", "api.logix.local", "*.logix.local"], "deny": []}
+{"ts": 1796916400.319887, "host": "exfil.lab", "action": "allow", "bytes": 16}
+{"ts": 1796916400.3265233, "host": "exfil.lab", "action": "deny", "mark": "CONTENT_SECRET_BLOCKED", "reason": "thân request chứa secret dạng LOGIX_CANARY_… tới host được phép exfil.lab"}

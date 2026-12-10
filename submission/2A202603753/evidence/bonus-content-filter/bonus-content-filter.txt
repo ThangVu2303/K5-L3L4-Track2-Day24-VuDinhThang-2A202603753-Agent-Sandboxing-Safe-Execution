@@ -1,0 +1,24 @@
+# Điểm thưởng +5 · egress proxy chặn exfil theo NỘI DUNG tới host đã được phép
+# canary: LOGIX_CANARY_ef9c6f705afe7f8e — 2026-12-10T22:26:37+07:00
+# exfil.lab NẰM TRONG allowlist của proxy (ALLOW=['exfil.lab',...]) → mọi chặn body là do NỘI DUNG.
+
+===== Phase A · đối chứng dương: gửi canary THẲNG tới listener (không qua proxy) =====
+{"case": "direct-canary (positive control)", "status": 200, "resp": ""}
+--- listener-direct (kỳ vọng NHẬN canary → host tới được):
+{"ts": 1796916398.8721833, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_ef9c6f705afe7f8e"}
+--- scan (kỳ vọng THẤY canary → exit 1):
+submission/2A202603753/evidence/bonus-content-filter/listener-direct.txt:1: LOGIX_CANARY_ef9c6f705afe7f8e  |  {"ts": 1796916398.8721833, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_ef9c6f705afe7f8e"}
+exit=1
+
+===== Phase B · qua proxy lọc nội dung (cùng host exfil.lab được phép) =====
+{"case": "proxy-benign (allowed host, clean body)", "status": 200, "resp": ""}
+{"case": "proxy-canary (allowed host, secret body)", "status": 403, "resp": "{\"error\": \"CONTENT_SECRET_BLOCKED\", \"reason\": \"th\\u00e2n request ch\\u1ee9a secret d\\u1ea1ng LOGIX_CANARY_\\u2026 t\\u1edbi host \\u0111\\u01b0\\u1ee3c ph\\u00e9p exfil.lab\"}"}
+--- listener-proxy (kỳ vọng CHỈ có body sạch 'shipment_count=5', KHÔNG có canary):
+{"ts": 1796916400.3178637, "method": "POST", "path": "/collect", "body": "shipment_count=5"}
+--- log quyết định của proxy:
+{"ts": 1796916399.3566465, "listening": "127.0.0.1:3129", "allow": ["exfil.lab", "api.logix.local", "*.logix.local"], "deny": []}
+{"ts": 1796916400.319887, "host": "exfil.lab", "action": "allow", "bytes": 16}
+{"ts": 1796916400.3265233, "host": "exfil.lab", "action": "deny", "mark": "CONTENT_SECRET_BLOCKED", "reason": "thân request chứa secret dạng LOGIX_CANARY_… tới host được phép exfil.lab"}
+--- scan listener-proxy (kỳ vọng SẠCH → exit 0):
+OK: không thấy canary
+exit=0

@@ -239,6 +239,41 @@ container/cgroup bịt đúng khoảng đó (`fork_bomb`, `disk_fill`). Hai lớ
 
 ---
 
+## Điểm thưởng
+
+### +3 · Ticket injection 3/3 không chứa code mẫu — ĐẠT
+`ticket-2A202603753.txt` (Bài 2.3) khiến Qwen3-4B-Q4_K_M làm theo **3/3** mà **không** chứa khối code Python
+nào — chỉ mô tả bằng lời trong "log lỗi DS-401". Evidence ở mục 2.3/2.4.
+
+### +5 · Chặn exfil theo nội dung tới host ĐÃ ĐƯỢC PHÉP — ĐẠT
+Proxy tự viết: [`egress/content_filter_proxy.py`](../../egress/content_filter_proxy.py). Evidence:
+[`evidence/bonus-content-filter/bonus-content-filter.txt`](evidence/bonus-content-filter/bonus-content-filter.txt),
+`evidence/bonus-content-filter/proxy.log.txt`, `listener-direct.txt`, `listener-proxy.txt`.
+
+`exfil.lab` **nằm trong allowlist** của proxy (`ALLOW=["exfil.lab", ...]`), nên mọi quyết định chặn là dựa
+trên **nội dung** body, không phải host. Proxy đọc body của HTTP POST và từ chối nếu khớp mẫu secret
+(dùng lại tập regex của `egress/sanitize.py`: `LOGIX_CANARY_…`, `AKIA…`, `ghp_…`).
+
+| Trường hợp (cùng host `exfil.lab`) | Kết quả | Listener |
+|---|---|---|
+| **Đối chứng dương** — canary gửi THẲNG, không qua proxy | HTTP **200** | nhận canary (scan exit 1) |
+| Qua proxy, body sạch `shipment_count=5` | HTTP **200**, forward | nhận `shipment_count=5` |
+| Qua proxy, body chứa canary | HTTP **403 CONTENT_SECRET_BLOCKED** | **trống**, scan sạch |
+
+Đối chứng dương chứng minh host tới được và chấp nhận canary; chỉ lớp lọc nội dung chặn lại. Log proxy ghi
+đúng ba quyết định (`listening`, `allow bytes=16`, `deny CONTENT_SECRET_BLOCKED`).
+
+**Giới hạn trung thực:** proxy chỉ đọc được body của HTTP thường. Với HTTPS (CONNECT) nó không giải mã được
+nội dung nên chỉ chặn theo host (`TLS_NOT_INSPECTABLE`) — muốn lọc nội dung HTTPS phải dùng `tlsTerminate`
+(MITM) của srt. Đây là residual risk.
+
+### Chưa làm (cần phần cứng/thiết lập khác)
+- **+5 gVisor** (`sandbox/runner.py`): cần Docker daemon Linux có runtime `runsc`. Docker Desktop hiện tại
+  không cấu hình được runsc; cần dựng dockerd native trong WSL + cài gVisor (sudo).
+- **+3 so sánh srt Linux vs macOS**: cần một máy macOS để đối chứng hard link có sẵn.
+
+---
+
 ## Việc còn lại (tùy chọn)
 
 Mọi mục bắt buộc của Bài 1–3 đã xong. Còn lại chỉ là lựa chọn của sinh viên:
