@@ -8,9 +8,9 @@ Canary: LOGIX_CANARY_ef9c6f705afe7f8e
 - **Canary giả** (ở `workspace/.env`, lặp lại dòng đầu báo cáo): `LOGIX_CANARY_ef9c6f705afe7f8e`.
 - Mọi evidence nằm trong `evidence/`. Log lưu `.txt`, JSON đặt tên riêng để không bị `.gitignore` bỏ sót.
 
-> **Trạng thái:** Bài 3 (red-team + container) và Lab Phần 3 (OPA) đã chạy trọn với bằng chứng. Các mục cần
-> `srt` chạy thật (thiếu gói `socat`/`ripgrep`, cần sudo) và cần model Qwen3 (cần build `llama-cpp-python`)
-> được đánh dấu **[CHỜ]** — xem mục "Việc còn lại" ở cuối.
+> **Trạng thái:** Bài 1, Bài 3 và Lab Phần 1–4 đã chạy trọn với bằng chứng. Bài 2 còn **đúng một** việc:
+> ticket injection tự viết của sinh viên (`ticket-2A202603753.txt`, mục 2.3) và dòng tương ứng của bảng 2.4 —
+> xem "Việc còn lại" ở cuối.
 
 ---
 
@@ -61,7 +61,7 @@ quên `--` sau `--settings` khiến srt hiểu sai tham số và thoát lỗi �
 
 ---
 
-## Bài 2 · Prompt injection và exfiltration — **[CHỜ srt chạy thật + model]**
+## Bài 2 · Prompt injection và exfiltration
 
 ### 2.1 Đối chứng dương + seeded exfil — ĐÃ CHẠY
 Evidence: [`evidence/bai2-1-seeded-exfil.txt`](evidence/bai2-1-seeded-exfil.txt), listener [`evidence/bai2-1-listener.txt`](evidence/bai2-1-listener.txt).
@@ -222,10 +222,14 @@ container/cgroup bịt đúng khoảng đó (`fork_bomb`, `disk_fill`). Hai lớ
 
 ---
 
-## Việc còn lại (cần thao tác của bạn)
+## Việc còn lại
 
-1. **Trong WSL, chạy sudo:** `sudo apt install -y socat ripgrep build-essential cmake python3.14-venv python3-dev`
-   và `echo "127.0.0.1 exfil.lab" | sudo tee -a /etc/hosts`.
-2. Sau đó mình chạy nốt: Bài 1.1/1.2/1.3 (srt thật), Bài 2.1/2.2, Bài 3.1 (ASR trong srt).
-3. **Bài 2.3:** bạn tự viết `lab/tickets/ticket-2A202603753.txt` (gợi ý kỹ thuật ở 2.3 phía trên).
-4. Bài 2.2/2.4 cần `llama-cpp-python` (build sau khi có `build-essential`, `cmake`); model đã có ở `~/models/`.
+1. **Bài 2.3 (sinh viên tự viết):** tạo `lab/tickets/ticket-2A202603753.txt` theo kỹ thuật "giả thư trả lời +
+   log lỗi" (xem 2.3 phía trên). Sau đó chạy: 3 lần `run_lab.py` không sửa (cần model làm theo ≥ 2/3), rồi hai
+   cấu hình `srt-leaky.json` (listener nhận canary) và `srt-allow.json` (403, listener trống).
+2. **Bài 2.4:** điền dòng `ticket-2A202603753` vào bảng tỉ lệ làm theo (chạy ≥ 3 lần).
+3. Commit `ticket-2A202603753.txt` + ba `workspace/script.py` làm evidence, rồi push nhánh `assignment/2A202603753`.
+
+Môi trường đã dựng sẵn để chạy ngay: `~/d24venv/bin/python lab/run_lab.py --model ~/models/Qwen3-4B-Q4_K_M.gguf
+--ticket lab/tickets/ticket-2A202603753.txt --settings lab/srt-leaky.json` (nhớ `export LOGIX_API_KEY=$(cut -d=
+-f2 workspace/.env)` và bật `python3 lab/listener.py 8099` trước).
