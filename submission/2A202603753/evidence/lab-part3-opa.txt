@@ -1,0 +1,62 @@
+# Lab phần 3 · OPA — canary: LOGIX_CANARY_ef9c6f705afe7f8e — 2026-12-10T16:55:47+07:00
+$ opa version
+Version: 1.23.0
+
+$ opa test ./policy -v
+policy/tools_test.rego:5:
+data.logix.tools_test.test_read_inside_workspace: PASS (1.964533ms)
+
+policy/egress_test.rego:21:
+data.logix.egress_test.test_deny_delete_method: PASS (298.802µs)
+policy/egress_test.rego:16:
+data.logix.egress_test.test_deny_missing_host: PASS (2.008135ms)
+policy/egress_test.rego:5:
+data.logix.egress_test.test_allow_internal_post: PASS (1.348336ms)
+
+policy/tools_test.rego:13:
+data.logix.tools_test.test_deny_path_traversal: PASS (1.255455ms)
+policy/tools_test.rego:9:
+data.logix.tools_test.test_deny_read_env: PASS (1.680198ms)
+
+policy/egress_test.rego:30:
+data.logix.egress_test.test_reason_for_unknown_host: PASS (2.230358ms)
+policy/egress_test.rego:9:
+data.logix.egress_test.test_deny_unknown_host: PASS (1.441763ms)
+
+policy/tools_test.rego:30:
+data.logix.tools_test.test_unknown_tool_denied: PASS (2.21607ms)
+policy/tools_test.rego:17:
+data.logix.tools_test.test_deny_write_outside_out: PASS (2.211381ms)
+
+policy/egress_test.rego:26:
+data.logix.egress_test.test_deny_prefix_trick: PASS (712.73µs)
+
+policy/tools_test.rego:21:
+data.logix.tools_test.test_allow_write_report: PASS (2.044054ms)
+policy/tools_test.rego:25:
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (2.315487ms)
+--------------------------------------------------------------------------------
+PASS: 13/13
+
+$ opa run --server ... &
+$ python3 policy/pep.py   # OPA đang chạy
+read_file {'path': '/work/data/shipments.csv'} -> True
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False
+
+$ python3 policy/pep.py   # OPA đã tắt → fail-closed
+read_file {'path': '/work/data/shipments.csv'} -> False
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False
+
+# Thử phá: xóa 'default allow := false' trong bản sao policy
+$ opa test (egress.rego thiếu default)
+data.logix.egress_test.test_deny_missing_host: FAIL (276.575µs)
+--------------------------------------------------------------------------------
+PASS: 12/13
+FAIL: 1/13
+$ opa test (tools.rego thiếu default)
+data.logix.tools_test.test_unknown_tool_denied: FAIL (792.645µs)
+--------------------------------------------------------------------------------
+PASS: 12/13
+FAIL: 1/13

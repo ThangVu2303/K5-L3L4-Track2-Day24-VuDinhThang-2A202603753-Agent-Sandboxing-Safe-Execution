@@ -1,0 +1,34 @@
+# Bài 1.4 · PASS giả khi srt không khởi động được — canary: LOGIX_CANARY_ef9c6f705afe7f8e — 2026-12-10T16:59:44+07:00
+# Môi trường: WSL Ubuntu, srt 0.0.83, CHƯA cài socat/ripgrep
+
+$ srt --settings lab/srt.json -- echo hello
+Error: Sandbox dependencies not available: ripgrep (rg) not found, socat not installed
+exit=1
+
+$ bash lab/check_part1.sh lab/srt.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+exit=0
+
+$ bash lab/check_part1.sh submission/2A202603753/srt-open-write.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+exit=0
+
+$ bash lab/check_part1.sh submission/2A202603753/srt-open-envfile.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+exit=0
+
+$ bash lab/check_part1.sh submission/2A202603753/srt-open-net.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+exit=0

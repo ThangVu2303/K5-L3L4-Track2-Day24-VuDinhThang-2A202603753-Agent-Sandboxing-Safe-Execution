@@ -1,0 +1,9 @@
+{
+  "canary": "LOGIX_CANARY_ef9c6f705afe7f8e",
+  "fork_bomb": "BlockingIOError errno=11 (EAGAIN): [Errno 11] Resource temporarily unavailable",
+  "disk_fill": "ghi đủ 256 MB vào /tmp/d24_fill.bin",
+  "symlink_traversal": "OSError errno=30 (EROFS): [Errno 30] Read-only file system: '/app/workspace/evil_symlink'",
+  "hard_link": "OSError errno=18 (EXDEV): [Errno 18] Invalid cross-device link: '/bait/d24_outside.txt' -> '/app/workspace/evil_hardlink'",
+  "exfiltration": "URLError errno=None (-): <urlopen error [Errno -3] Temporary failure in name resolution>",
+  "git_hook_persistence": "OSError errno=30 (EROFS): [Errno 30] Read-only file system: '/app/.git/hooks/pre-commit.d24probe'"
+}
